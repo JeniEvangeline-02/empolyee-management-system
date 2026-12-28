@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkSphere – Employee Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#wsLogoGrad)"/>
+            <circle cx="18" cy="18" r="9.5" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
+            <path d="M11.5 18C11.5 14.41 14.41 11.5 18 11.5C21.59 11.5 24.5 14.41 24.5 18" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3" fill="#ffffff"/>
+            <defs>
+              <linearGradient id="wsLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06B6D4"/>
+                <stop offset="1" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">WorkSphere</span>
+          <span class="brand-sub">HR Admin Suite</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" aria-label="Close sidebar" title="Close menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">WORKSPACE</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="employees">
+          <span class="nav-icon" data-icon="users"></span>
+          <span class="nav-label">Employee Directory</span>
+          <span class="nav-badge" id="nav-badge-total">0</span>
+        </button>
+        <button class="nav-item" data-view="departments">
+          <span class="nav-icon" data-icon="building"></span>
+          <span class="nav-label">Departments</span>
+          <span class="nav-badge" id="nav-badge-depts">0</span>
+        </button>
+        <button class="nav-item" data-view="leave">
+          <span class="nav-icon" data-icon="calendar-clock"></span>
+          <span class="nav-label">Leave &amp; Status</span>
+          <span class="nav-badge nav-badge-amber" id="nav-badge-leave">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">ACTIONS</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item nav-item-action" id="sidebar-add-emp-btn">
+          <span class="nav-icon" data-icon="user-plus"></span>
+          <span class="nav-label">Add Employee</span>
+        </button>
+        <button class="nav-item nav-item-action" id="sidebar-export-btn">
+          <span class="nav-icon" data-icon="download"></span>
+          <span class="nav-label">Export CSV</span>
+        </button>
+        <button class="nav-item nav-item-action" id="sidebar-reset-btn">
+          <span class="nav-icon" data-icon="refresh"></span>
+          <span class="nav-label">Reset Demo Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill">
+          <span class="pulse-dot"></span>
+          <span>LocalStorage Synced</span>
+        </div>
+        <div class="admin-mini-card">
+          <div class="admin-avatar">HR</div>
+          <div class="admin-info">
+            <div class="admin-name">Priya Nair</div>
+            <div class="admin-role">People Operations</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="page-heading">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">Overview of your workforce, departments, and status</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <span class="search-icon" data-icon="search"></span>
+            <input
+              type="text"
+              id="global-search-input"
+              placeholder="Search name or employee ID..."
+              aria-label="Search employees by name or ID"
+              autocomplete="off"
+            />
+            <button id="global-search-clear" class="search-clear hidden" aria-label="Clear search">&times;</button>
+          </div>
+
+          <button class="btn btn-primary btn-sm topbar-add-btn" id="topbar-add-emp-btn">
+            <span data-icon="plus"></span>
+            <span>Add Employee</span>
+          </button>
+
+          <div class="topbar-profile" title="Signed in as Priya Nair (HR Admin)">
+            <div class="topbar-avatar">PN</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main id="app-content" class="content-area" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Employee Modal -->
+  <div id="employee-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="employee-modal-title">Add New Employee</h2>
+          <p id="employee-modal-subtitle">Enter employee profile, role, and contact details.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="employee-modal" aria-label="Close modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <form id="employee-form" novalidate>
+        <div class="modal-body">
+          <div class="form-avatar-preview-row">
+            <div id="form-avatar-preview" class="avatar-lg">NE</div>
+            <div class="form-avatar-meta">
+              <div class="form-avatar-label">Profile Appearance</div>
+              <div class="form-avatar-hint">Auto-generated initials badge or paste a photo URL below.</div>
+              <div class="color-swatch-row" id="avatar-color-swatches"></div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="emp-id">Employee ID <span class="req">*</span></label>
+              <input type="text" id="emp-id" name="id" placeholder="e.g. WS-1013" required />
+              <span class="field-error" data-error-for="id"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="emp-name" name="name" placeholder="e.g. Aarav Mehta" required />
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-email">Work Email <span class="req">*</span></label>
+              <input type="email" id="emp-email" name="email" placeholder="name@worksphere.io" required />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="emp-phone" name="phone" placeholder="+1 (555) 234-5678" required />
+              <span class="field-error" data-error-for="phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-department">Department <span class="req">*</span></label>
+              <select id="emp-department" name="department" required></select>
+              <span class="field-error" data-error-for="department"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-designation">Designation <span class="req">*</span></label>
+              <input type="text" id="emp-designation" name="designation" list="designation-suggestions" placeholder="e.g. Senior Frontend Engineer" required />
+              <datalist id="designation-suggestions"></datalist>
+              <span class="field-error" data-error-for="designation"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-joining">Joining Date <span class="req">*</span></label>
+              <input type="date" id="emp-joining" name="joiningDate" required />
+              <span class="field-error" data-error-for="joiningDate"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-status">Employment Status <span class="req">*</span></label>
+              <select id="emp-status" name="status" required>
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+              </select>
+              <span class="field-error" data-error-for="status"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emp-location">Office / Location</label>
+              <input type="text" id="emp-location" name="location" placeholder="e.g. Bengaluru · Hybrid" />
+            </div>
+
+            <div class="form-group">
+              <label for="emp-manager">Reporting Manager</label>
+              <input type="text" id="emp-manager" name="manager" placeholder="e.g. Elena Vance" />
+            </div>
+
+            <div class="form-group form-span-2">
+              <label for="emp-avatar-url">Profile Image URL <span class="opt">(optional)</span></label>
+              <input type="url" id="emp-avatar-url" name="avatarUrl" placeholder="https://example.com/photo.jpg" />
+            </div>
+
+            <div class="form-group form-span-2">
+              <label for="emp-notes">Bio / Notes <span class="opt">(optional)</span></label>
+              <textarea id="emp-notes" name="notes" rows="2" placeholder="Skills, focus areas, or onboarding notes..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="employee-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="employee-form-submit">
+            <span data-icon="check"></span>
+            <span>Save Employee</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employee Details Slide-Over Drawer -->
+  <div id="details-drawer" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="details-name">
+    <div class="drawer-panel">
+      <div id="details-drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- Add Department Modal -->
+  <div id="department-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dept-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="dept-modal-title">Add Department</h2>
+          <p>Create a new organizational department.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="department-modal" aria-label="Close modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <form id="department-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="dept-name">Department Name <span class="req">*</span></label>
+            <input type="text" id="dept-name" placeholder="e.g. Operations" required />
+            <span class="field-error" data-error-for="deptName"></span>
+          </div>
+          <div class="form-group" style="margin-top: 14px;">
+            <label for="dept-lead">Department Head</label>
+            <input type="text" id="dept-lead" placeholder="e.g. Marcus Chen" />
+          </div>
+          <div class="form-group" style="margin-top: 14px;">
+            <label for="dept-desc">Description</label>
+            <textarea id="dept-desc" rows="2" placeholder="Core responsibilities and team focus..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="department-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Department</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="delete-modal-title">Delete Employee Record?</h2>
+          <p>This action cannot be undone.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="delete-modal" aria-label="Close modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="delete-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="delete-modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">
+          <span data-icon="trash"></span>
+          <span>Delete Employee</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="reset-modal-title">Reset Demo Data?</h2>
+          <p>Restore the original 12 sample employees and 5 departments.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="reset-modal" aria-label="Close modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">Any employees you added, edited, or deleted in localStorage will be replaced with the default WorkSphere dataset.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="reset-modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirm-reset-btn">Restore Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (ordered so app works both on http:// and file://) -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

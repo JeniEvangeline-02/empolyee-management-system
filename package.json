@@ -1,0 +1,9 @@
+{
+  "name": "worksphere-employee-management",
+  "version": "1.0.0",
+  "description": "WorkSphere – Employee Management System (Dark Navy, Cyan Blue & White HR Admin Dashboard)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,237 @@
+/* Default realistic sample data for WorkSphere */
+window.WS_AVATAR_GRADIENTS = [
+  "linear-gradient(135deg, #06b6d4, #0284c7)",
+  "linear-gradient(135deg, #0f294a, #0891b2)",
+  "linear-gradient(135deg, #0ea5e9, #1d4ed8)",
+  "linear-gradient(135deg, #14b8a6, #0f766e)",
+  "linear-gradient(135deg, #1e3a5f, #22d3ee)",
+  "linear-gradient(135deg, #0284c7, #0e7490)",
+  "linear-gradient(135deg, #3b82f6, #0a2540)",
+  "linear-gradient(135deg, #0891b2, #38bdf8)"
+];
+
+window.WS_DEFAULT_DEPARTMENTS = [
+  {
+    name: "IT",
+    lead: "Rohan Kulkarni",
+    description: "Product engineering, cloud infrastructure, security, and platform reliability.",
+    color: "#06b6d4",
+    gradient: "linear-gradient(135deg, #06b6d4, #0284c7)",
+    icon: "code"
+  },
+  {
+    name: "HR",
+    lead: "Priya Nair",
+    description: "Talent acquisition, onboarding, employee experience, and people analytics.",
+    color: "#0f294a",
+    gradient: "linear-gradient(135deg, #0f294a, #1d4ed8)",
+    icon: "shield"
+  },
+  {
+    name: "Finance",
+    lead: "Vikram Deshmukh",
+    description: "Financial planning, payroll operations, compliance, and treasury management.",
+    color: "#0ea5e9",
+    gradient: "linear-gradient(135deg, #0284c7, #0369a1)",
+    icon: "wallet"
+  },
+  {
+    name: "Marketing",
+    lead: "Ananya Sharma",
+    description: "Brand strategy, product marketing, digital campaigns, and content growth.",
+    color: "#14b8a6",
+    gradient: "linear-gradient(135deg, #14b8a6, #0f766e)",
+    icon: "megaphone"
+  },
+  {
+    name: "Sales",
+    lead: "Daniel Brooks",
+    description: "Enterprise accounts, revenue growth, strategic partnerships, and client success.",
+    color: "#2563eb",
+    gradient: "linear-gradient(135deg, #1e3a5f, #2563eb)",
+    icon: "trending"
+  }
+];
+
+window.WS_DEFAULT_EMPLOYEES = [
+  {
+    id: "WS-1001",
+    name: "Rohan Kulkarni",
+    email: "rohan.kulkarni@worksphere.io",
+    phone: "+1 (415) 890-2311",
+    department: "IT",
+    designation: "Engineering Manager",
+    joiningDate: "2021-03-15",
+    status: "Active",
+    location: "Bengaluru · Hybrid",
+    manager: "Elena Vance (VP Tech)",
+    avatarColor: window.WS_AVATAR_GRADIENTS[0],
+    avatarUrl: "",
+    notes: "Leads the core WorkSphere platform architecture and cloud reliability initiatives."
+  },
+  {
+    id: "WS-1002",
+    name: "Priya Nair",
+    email: "priya.nair@worksphere.io",
+    phone: "+1 (415) 890-4418",
+    department: "HR",
+    designation: "HR Manager",
+    joiningDate: "2020-08-10",
+    status: "Active",
+    location: "Mumbai · On-site",
+    manager: "Siddharth Rao (COO)",
+    avatarColor: window.WS_AVATAR_GRADIENTS[1],
+    avatarUrl: "",
+    notes: "Oversees hiring pipelines, leadership development, and workplace culture programs."
+  },
+  {
+    id: "WS-1003",
+    name: "Ananya Sharma",
+    email: "ananya.sharma@worksphere.io",
+    phone: "+1 (415) 890-7742",
+    department: "Marketing",
+    designation: "Marketing Lead",
+    joiningDate: "2022-01-24",
+    status: "Active",
+    location: "Delhi NCR · Hybrid",
+    manager: "Siddharth Rao (COO)",
+    avatarColor: window.WS_AVATAR_GRADIENTS[3],
+    avatarUrl: "",
+    notes: "Drives demand generation, brand storytelling, and product launch campaigns."
+  },
+  {
+    id: "WS-1004",
+    name: "Daniel Brooks",
+    email: "daniel.brooks@worksphere.io",
+    phone: "+1 (415) 890-1985",
+    department: "Sales",
+    designation: "Regional Sales Director",
+    joiningDate: "2021-11-02",
+    status: "Active",
+    location: "New York · Hybrid",
+    manager: "Elena Vance (VP Tech)",
+    avatarColor: window.WS_AVATAR_GRADIENTS[4],
+    avatarUrl: "",
+    notes: "Manages enterprise SaaS partnerships and North America expansion accounts."
+  },
+  {
+    id: "WS-1005",
+    name: "Vikram Deshmukh",
+    email: "vikram.deshmukh@worksphere.io",
+    phone: "+1 (415) 890-6130",
+    department: "Finance",
+    designation: "Finance Controller",
+    joiningDate: "2020-05-18",
+    status: "Active",
+    location: "Pune · On-site",
+    manager: "Siddharth Rao (COO)",
+    avatarColor: window.WS_AVATAR_GRADIENTS[2],
+    avatarUrl: "",
+    notes: "Directs annual budgeting, audit readiness, and automated payroll controls."
+  },
+  {
+    id: "WS-1006",
+    name: "Meera Krishnan",
+    email: "meera.krishnan@worksphere.io",
+    phone: "+1 (415) 890-3524",
+    department: "IT",
+    designation: "Senior Frontend Engineer",
+    joiningDate: "2022-06-06",
+    status: "Active",
+    location: "Bengaluru · Remote",
+    manager: "Rohan Kulkarni",
+    avatarColor: window.WS_AVATAR_GRADIENTS[5],
+    avatarUrl: "",
+    notes: "Specializes in design systems, accessibility, and high-performance React interfaces."
+  },
+  {
+    id: "WS-1007",
+    name: "Lucas Fernandez",
+    email: "lucas.fernandez@worksphere.io",
+    phone: "+1 (415) 890-9021",
+    department: "IT",
+    designation: "Cloud DevOps Engineer",
+    joiningDate: "2023-02-13",
+    status: "On Leave",
+    location: "Austin · Remote",
+    manager: "Rohan Kulkarni",
+    avatarColor: window.WS_AVATAR_GRADIENTS[6],
+    avatarUrl: "",
+    notes: "Maintains CI/CD pipelines, container orchestration, and observability dashboards. Currently on planned annual leave."
+  },
+  {
+    id: "WS-1008",
+    name: "Sofia Patel",
+    email: "sofia.patel@worksphere.io",
+    phone: "+1 (415) 890-5190",
+    department: "HR",
+    designation: "Talent Acquisition Specialist",
+    joiningDate: "2023-07-10",
+    status: "Active",
+    location: "Mumbai · Hybrid",
+    manager: "Priya Nair",
+    avatarColor: window.WS_AVATAR_GRADIENTS[7],
+    avatarUrl: "",
+    notes: "Partners with engineering and product teams to source top-tier candidates."
+  },
+  {
+    id: "WS-1009",
+    name: "Kabir Verma",
+    email: "kabir.verma@worksphere.io",
+    phone: "+1 (415) 890-4822",
+    department: "Sales",
+    designation: "Account Executive",
+    joiningDate: "2023-04-03",
+    status: "On Leave",
+    location: "Delhi NCR · Field",
+    manager: "Daniel Brooks",
+    avatarColor: window.WS_AVATAR_GRADIENTS[0],
+    avatarUrl: "",
+    notes: "Focuses on mid-market renewals and new enterprise onboarding. Currently on medical leave."
+  },
+  {
+    id: "WS-1010",
+    name: "Hannah Lee",
+    email: "hannah.lee@worksphere.io",
+    phone: "+1 (415) 890-7214",
+    department: "Marketing",
+    designation: "UI/UX Brand Designer",
+    joiningDate: "2022-09-19",
+    status: "Active",
+    location: "San Francisco · Hybrid",
+    manager: "Ananya Sharma",
+    avatarColor: window.WS_AVATAR_GRADIENTS[4],
+    avatarUrl: "",
+    notes: "Owns visual identity, campaign assets, and interactive web product showcases."
+  },
+  {
+    id: "WS-1011",
+    name: "Arjun Menon",
+    email: "arjun.menon@worksphere.io",
+    phone: "+1 (415) 890-8455",
+    department: "Finance",
+    designation: "Financial Analyst",
+    joiningDate: "2024-01-08",
+    status: "Active",
+    location: "Pune · Hybrid",
+    manager: "Vikram Deshmukh",
+    avatarColor: window.WS_AVATAR_GRADIENTS[1],
+    avatarUrl: "",
+    notes: "Builds forecasting models, KPI variance reports, and quarterly board decks."
+  },
+  {
+    id: "WS-1012",
+    name: "Chloe Martin",
+    email: "chloe.martin@worksphere.io",
+    phone: "+1 (415) 890-6399",
+    department: "Sales",
+    designation: "Customer Success Manager",
+    joiningDate: "2023-10-16",
+    status: "On Leave",
+    location: "London · Remote",
+    manager: "Daniel Brooks",
+    avatarColor: window.WS_AVATAR_GRADIENTS[3],
+    avatarUrl: "",
+    notes: "Champions enterprise adoption and renewal health across EMEA clients."
+  }
+];
